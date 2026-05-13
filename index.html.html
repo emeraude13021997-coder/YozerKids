@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YozerKids — Apprendre d'où on vient pour savoir où on va</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --violet: #7C5CBF;
+  --violet-clair: #A78FD8;
+  --violet-pale: #E8E0F5;
+  --rose: #F4A0B5;
+  --rose-clair: #FFD6E2;
+  --peche: #FFB899;
+  --jaune: #FFD166;
+  --vert: #06D6A0;
+  --bleu: #4ECDC4;
+  --blanc: #FFFFFF;
+  --fond: #F7F4FF;
+  --texte: #2D1B69;
+  --texte-doux: #7B6B9E;
+  --or: #C9A84C;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── MOTIF DE FOND ── */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(124,92,191,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(244,160,181,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(78,205,196,0.04) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── NAV ── */
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background: rgba(247,244,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--violet-pale);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.nav-logo-text {
+  font-family: 'Baloo 2', cursive;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--violet);
+  line-height: 1;
+}
+
+.nav-logo-text span { color: var(--rose); }
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte-doux);
+  text-decoration: none;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.nav-link:hover { background: var(--violet-pale); color: var(--violet); }
+
+.nav-btn {
+  background: var(--violet);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(124,92,191,0.3);
+}
+
+.nav-btn:hover { background: var(--violet-clair); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 70px 24px 80px;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--violet-pale);
+  color: var(--violet);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  border: 2px solid rgba(124,92,191,0.2);
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(36px, 8vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--texte);
+  margin-bottom: 16px;
+  animation: fadeUp 0.8s ease 0.15s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-title .accent { color: var(--violet); }
+.hero-title .accent2 { color: var(--rose); }
+
+.hero-sub {
+  font-size: clamp(15px, 3vw, 18px);
+  color: var(--texte-doux);
+  max-width: 580px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+  font-weight: 600;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 60px;
+  animation: fadeUp 0.8s ease 0.45s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.btn-primary {
+  background: var(--violet);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(124,92,191,0.35);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(124,92,191,0.4); }
+
+.btn-secondary {
+  background: white;
+  color: var(--violet);
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid var(--violet-pale);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover { border-color: var(--violet); background: var(--violet-pale); }
+
+/* Mascotte hero */
+.hero-mascotte {
+  animation: fadeUp 0.8s ease 0.6s forwards, float 3s ease-in-out 1.5s infinite;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-mascotte img {
+  width: 160px;
+  height: 160px;
+  filter: drop-shadow(0 12px 24px rgba(124,92,191,0.25));
+}
+
+/* Stats hero */
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 50px;
+  animation: fadeUp 0.8s ease 0.75s forwards;
+  opacity: 0;
+}
+
+.stat-item { text-align: center; }
+.stat-val {
+  font-family: 'Baloo 2', cursive;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--violet);
+  line-height: 1;
+}
+.stat-lbl { font-size: 12px; color: var(--texte-doux); font-weight: 600; margin-top: 4px; }
+
+/* ── RUBAN MATIÈRES ── */
+.ruban {
+  background: var(--violet);
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.ruban-track {
+  display: flex;
+  gap: 40px;
+  animation: scroll 20s linear infinite;
+  width: max-content;
+}
+
+.ruban-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+/* ── SECTIONS ── */
+section {
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  display: inline-block;
+  background: var(--violet-pale);
+  color: var(--violet);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+  color: var(--texte);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.section-title .accent { color: var(--violet); }
+.section-title .accent2 { color: var(--rose); }
+
+.section-sub {
+  font-size: 15px;
+  color: var(--texte-doux);
+  line-height: 1.7;
+  max-width: 560px;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+
+/* ── WHAT IS YOZER ── */
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.feature-list { display: flex; flex-direction: column; gap: 16px; }
+
+.feature-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: white;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 2px solid var(--violet-pale);
+  transition: all 0.2s;
+}
+
+.feature-item:hover {
+  border-color: var(--violet-clair);
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(124,92,191,0.1);
+}
+
+.feature-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: var(--violet-pale);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-texte h4 { font-size: 15px; font-weight: 800; color: var(--texte); margin-bottom: 4px; }
+.feature-texte p { font-size: 13px; color: var(--texte-doux); line-height: 1.6; }
+
+/* Carte démo */
+.carte-demo {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 12px 40px rgba(124,92,191,0.15);
+  border: 2px solid var(--violet-pale);
+  position: relative;
+}
+
+.carte-demo::before {
+  content: '🌟 CARTE EXEMPLE';
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  background: var(--jaune);
+  color: var(--texte);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.carte-tag {
+  display: inline-block;
+  background: var(--violet-pale);
+  color: var(--violet);
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  letter-spacing: 0.1em;
+}
+
+.carte-emoji { font-size: 40px; margin-bottom: 12px; display: block; }
+.carte-titre { font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800; color: var(--texte); margin-bottom: 10px; }
+.carte-def { font-size: 14px; color: var(--texte-doux); line-height: 1.7; margin-bottom: 16px; }
+.carte-exemple {
+  background: var(--fond);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--texte);
+  font-weight: 600;
+  border-left: 4px solid var(--violet);
+}
+
+.carte-quiz {
+  margin-top: 16px;
+  background: var(--violet-pale);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.carte-quiz p { font-size: 13px; font-weight: 800; color: var(--violet); margin-bottom: 10px; }
+
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+
+.quiz-option {
+  background: white;
+  border: 2px solid var(--violet-pale);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texte);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.quiz-option:hover { border-color: var(--violet); background: var(--violet-pale); }
+.quiz-option.correct { border-color: var(--vert); background: rgba(6,214,160,0.1); color: var(--vert); }
+
+/* ── TRANCHES D'ÂGE ── */
+.tranches-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.tranche-card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 3px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.tranche-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:6px;
+}
+
+.tranche-card:nth-child(1)::before { background: linear-gradient(90deg, var(--rose), var(--peche)); }
+.tranche-card:nth-child(2)::before { background: linear-gradient(90deg, var(--violet), var(--violet-clair)); }
+.tranche-card:nth-child(3)::before { background: linear-gradient(90deg, var(--bleu), var(--vert)); }
+
+.tranche-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(124,92,191,0.15); }
+
+.tranche-age {
+  display: inline-block;
+  background: var(--fond);
+  color: var(--texte-doux);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.tranche-icon { font-size: 48px; margin-bottom: 14px; display: block; }
+.tranche-nom { font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800; color: var(--texte); margin-bottom: 8px; }
+.tranche-desc { font-size: 13px; color: var(--texte-doux); line-height: 1.7; margin-bottom: 16px; }
+
+.tranche-matieres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.matiere-tag {
+  background: var(--fond);
+  color: var(--violet);
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ── CULTURE AFRICAINE ── */
+.culture-section {
+  background: linear-gradient(135deg, var(--violet) 0%, #4A2080 100%);
+  border-radius: 32px;
+  padding: 60px 50px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.culture-section::before {
+  content: '🌍';
+  position: absolute;
+  font-size: 200px;
+  opacity: 0.06;
+  top: -40px;
+  right: -20px;
+}
+
+.culture-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.culture-left h2 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(24px,4vw,38px);
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.culture-left h2 span { color: var(--jaune); }
+
+.culture-left p {
+  font-size: 15px;
+  opacity: 0.85;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.culture-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.culture-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.culture-item span:first-child {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.culture-cartes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.culture-carte {
+  background: rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s;
+}
+
+.culture-carte:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+.culture-carte-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+.culture-carte h4 { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+.culture-carte p { font-size: 11px; opacity: 0.75; line-height: 1.5; }
+
+/* ── CONSEIL DU JOUR ── */
+.conseil-section {
+  background: white;
+  border-radius: 28px;
+  padding: 40px;
+  border: 3px solid var(--violet-pale);
+  text-align: center;
+  position: relative;
+}
+
+.conseil-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--jaune);
+  color: var(--texte);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.conseil-texte {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  color: var(--violet);
+  line-height: 1.5;
+  max-width: 600px;
+  margin: 0 auto 16px;
+}
+
+.conseil-tranche {
+  font-size: 12px;
+  color: var(--texte-doux);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.conseil-nav {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.conseil-btn {
+  background: var(--violet-pale);
+  color: var(--violet);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+}
+
+.conseil-btn:hover { background: var(--violet); color: white; }
+.conseil-btn.active { background: var(--violet); color: white; }
+
+/* ── TARIFS ── */
+.tarifs-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.tarif-card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px 24px;
+  border: 3px solid var(--violet-pale);
+  position: relative;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.tarif-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(124,92,191,0.15); }
+
+.tarif-card.popular {
+  border-color: var(--violet);
+  box-shadow: 0 12px 40px rgba(124,92,191,0.2);
+}
+
+.tarif-popular-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--violet);
+  color: white;
+  padding: 4px 18px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+.tarif-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+.tarif-nom { font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800; color: var(--texte); margin-bottom: 8px; }
+
+.tarif-prix {
+  font-family: 'Baloo 2', cursive;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--violet);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.tarif-prix span { font-size: 16px; font-weight: 700; color: var(--texte-doux); }
+.tarif-duree { font-size: 12px; color: var(--texte-doux); font-weight: 600; margin-bottom: 20px; }
+
+.tarif-features { list-style: none; margin-bottom: 24px; text-align: left; }
+.tarif-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--texte);
+  font-weight: 600;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--violet-pale);
+}
+.tarif-features li:last-child { border-bottom: none; }
+.tarif-features li::before { content: '✓'; color: var(--vert); font-weight: 900; flex-shrink: 0; }
+
+.tarif-btn {
+  display: block;
+  background: var(--violet-pale);
+  color: var(--violet);
+  padding: 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.tarif-btn:hover, .tarif-card.popular .tarif-btn {
+  background: var(--violet);
+  color: white;
+}
+
+/* ── TÉMOIGNAGES ── */
+.temoignages-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.temoignage-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  border: 2px solid var(--violet-pale);
+  position: relative;
+}
+
+.temoignage-card::before {
+  content: '"';
+  font-family: 'Baloo 2', cursive;
+  font-size: 80px;
+  color: var(--violet-pale);
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  line-height: 1;
+}
+
+.temo-texte { font-size: 13px; color: var(--texte); line-height: 1.7; margin-bottom: 16px; font-style: italic; position: relative; z-index: 1; padding-top: 20px; }
+.temo-auteur { display: flex; align-items: center; gap: 10px; }
+.temo-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--violet-pale); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.temo-nom { font-size: 13px; font-weight: 800; color: var(--texte); }
+.temo-lieu { font-size: 11px; color: var(--texte-doux); }
+.temo-etoiles { color: var(--jaune); font-size: 12px; margin-top: 2px; }
+
+/* ── CTA FINAL ── */
+.cta-section {
+  background: linear-gradient(135deg, var(--violet-pale), var(--rose-clair));
+  border-radius: 32px;
+  padding: 70px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::after {
+  content: '🐨';
+  position: absolute;
+  font-size: 180px;
+  opacity: 0.08;
+  bottom: -30px;
+  right: -20px;
+}
+
+.cta-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 800;
+  color: var(--texte);
+  margin-bottom: 14px;
+}
+
+.cta-sub { font-size: 16px; color: var(--texte-doux); margin-bottom: 32px; font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--texte);
+  color: white;
+  padding: 50px 24px 30px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-brand { }
+.footer-logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.footer-logo-wrap img { width: 44px; height: 44px; border-radius: 50%; }
+.footer-logo-name { font-family: 'Baloo 2', cursive; font-size: 20px; font-weight: 800; color: white; }
+.footer-logo-name span { color: var(--rose); }
+.footer-desc { font-size: 13px; opacity: 0.6; line-height: 1.7; max-width: 280px; }
+
+.footer-col h4 { font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 13px; opacity: 0.7; text-decoration: none; color: white; margin-bottom: 8px; transition: opacity 0.2s; }
+.footer-col a:hover { opacity: 1; }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  opacity: 0.5;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-10px); }
+}
+
+@keyframes scroll {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:0.1s; }
+.reveal-delay-2 { transition-delay:0.2s; }
+.reveal-delay-3 { transition-delay:0.3s; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .deux-colonnes { grid-template-columns:1fr; }
+  .tranches-grid { grid-template-columns:1fr; }
+  .culture-grid { grid-template-columns:1fr; }
+  .tarifs-grid { grid-template-columns:1fr; }
+  .temoignages-grid { grid-template-columns:1fr; }
+  .footer-inner { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .culture-section { padding:40px 24px; }
+  .cta-section { padding:50px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    <img src="https://yozerkids.netlify.app/koala.png" alt="YozerKids" onerror="this.style.display='none'">
+    <div>
+      <div class="nav-logo-text">Yozer<span>Kids</span></div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#pourquoi" class="nav-link">Pourquoi YozerKids ?</a>
+    <a href="#tranches" class="nav-link">Tranches d'âge</a>
+    <a href="#culture" class="nav-link">Culture africaine</a>
+    <a href="#tarifs" class="nav-link">Tarifs</a>
+  </div>
+  <a href="https://yozerkids.netlify.app" class="nav-btn" target="_blank">🎁 Essai gratuit</a>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-badge">🌟 Version bêta — Rejoins la communauté !</div>
+
+  <h1 class="hero-title">
+    Apprendre <span class="accent">en s'amusant.</span><br>
+    Grandir en <span class="accent2">sachant d'où on vient.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Des cartes éducatives ludiques pour les enfants africains et du monde entier —
+    soutien scolaire, culture africaine et compétences de vie réunies en un seul endroit.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="https://yozerkids.netlify.app" class="btn-primary" target="_blank">🎁 Tester gratuitement — 10 cartes</a>
+    <a href="#tarifs" class="btn-secondary">📚 Voir les packs</a>
+  </div>
+
+  <div class="hero-mascotte">
+    <img src="https://yozerkids.netlify.app/koala.png"
+         alt="Yozer le koala"
+         onerror="this.outerHTML='<div style=\'font-size:120px;line-height:1\'>🐨</div>'">
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-val">5–12</div>
+      <div class="stat-lbl">Ans · tranches d'âge</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">5</div>
+      <div class="stat-lbl">Matières couvertes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">🌍</div>
+      <div class="stat-lbl">Afrique + Diaspora</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">0€</div>
+      <div class="stat-lbl">Pour commencer</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── RUBAN ── -->
+<div class="ruban">
+  <div class="ruban-track">
+    <div class="ruban-item">📖 Grammaire</div>
+    <div class="ruban-item">⏰ Conjugaison</div>
+    <div class="ruban-item">🔢 Mathématiques</div>
+    <div class="ruban-item">🌍 Culture africaine</div>
+    <div class="ruban-item">💰 Gestion de l'argent</div>
+    <div class="ruban-item">🏺 Histoire africaine</div>
+    <div class="ruban-item">🗣️ Langues locales</div>
+    <div class="ruban-item">🌱 Sciences</div>
+    <div class="ruban-item">✨ Compétences de vie</div>
+    <div class="ruban-item">📖 Grammaire</div>
+    <div class="ruban-item">⏰ Conjugaison</div>
+    <div class="ruban-item">🔢 Mathématiques</div>
+    <div class="ruban-item">🌍 Culture africaine</div>
+    <div class="ruban-item">💰 Gestion de l'argent</div>
+    <div class="ruban-item">🏺 Histoire africaine</div>
+    <div class="ruban-item">🗣️ Langues locales</div>
+    <div class="ruban-item">🌱 Sciences</div>
+    <div class="ruban-item">✨ Compétences de vie</div>
+  </div>
+</div>
+
+<!-- ── POURQUOI YOZERKIDS ── -->
+<section id="pourquoi">
+  <div class="deux-colonnes">
+    <div>
+      <span class="section-label reveal">Pourquoi YozerKids ?</span>
+      <h2 class="section-title reveal">Deux outils en <span class="accent">un seul</span></h2>
+      <p class="section-sub reveal">YozerKids aide votre enfant là où l'école ne suffit pas — et lui enseigne ce que l'école n'enseigne pas.</p>
+
+      <div class="feature-list">
+        <div class="feature-item reveal reveal-delay-1">
+          <div class="feature-icon">📚</div>
+          <div class="feature-texte">
+            <h4>Soutien scolaire ludique</h4>
+            <p>Grammaire, conjugaison, maths — les notions difficiles expliquées simplement, sous forme de cartes et mini-quiz amusants.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal reveal-delay-2">
+          <div class="feature-icon">🌍</div>
+          <div class="feature-texte">
+            <h4>Culture africaine & identité</h4>
+            <p>Histoire des royaumes africains, langues locales, traditions, grandes figures — pour que votre enfant sache d'où il vient.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal reveal-delay-3">
+          <div class="feature-icon">💰</div>
+          <div class="feature-texte">
+            <h4>Compétences de vie</h4>
+            <p>Gestion de l'argent, entrepreneuriat, valeurs — les compétences que l'école n'enseigne pas mais dont la vie a besoin.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal">
+          <div class="feature-icon">✨</div>
+          <div class="feature-texte">
+            <h4>Conseil du jour</h4>
+            <p>Une pensée positive et inspirante chaque jour, adaptée à l'âge de votre enfant — pour commencer la journée avec le sourire.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte démo interactive -->
+    <div class="reveal">
+      <div class="carte-demo">
+        <span class="carte-tag">📖 GRAMMAIRE</span>
+        <span class="carte-emoji">🦁</span>
+        <div class="carte-titre">Le nom commun</div>
+        <p class="carte-def">Un nom commun désigne une chose, un animal ou une personne en général — pas quelqu'un de précis.</p>
+        <div class="carte-exemple">
+          🌸 Exemples : <strong>chat, maison, fleur, garçon</strong>
+        </div>
+        <div class="carte-quiz">
+          <p>🎯 Mini-quiz : Lequel est un nom commun ?</p>
+          <div class="quiz-options">
+            <button class="quiz-option" onclick="checkAnswer(this, false)">A. Paris</button>
+            <button class="quiz-option" onclick="checkAnswer(this, true)">B. ville</button>
+            <button class="quiz-option" onclick="checkAnswer(this, false)">C. Marie</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRANCHES D'ÂGE ── -->
+<section id="tranches" style="padding-top:0;">
+  <div style="text-align:center; margin-bottom:50px;">
+    <span class="section-label reveal">Pour chaque enfant</span>
+    <h2 class="section-title reveal">3 tranches d'âge,<br><span class="accent2">3 univers adaptés</span></h2>
+  </div>
+
+  <div class="tranches-grid">
+    <div class="tranche-card reveal reveal-delay-1">
+      <div class="tranche-age">3 — 6 ans</div>
+      <span class="tranche-icon">🌱</span>
+      <div class="tranche-nom">Yozer Petits</div>
+      <p class="tranche-desc">Éveil culturel, premières notions, histoires courtes et couleurs. Apprendre en jouant dès le plus jeune âge.</p>
+      <div class="tranche-matieres">
+        <span class="matiere-tag">🎨 Éveil</span>
+        <span class="matiere-tag">🌍 Culture</span>
+        <span class="matiere-tag">🗣️ Langues</span>
+        <span class="matiere-tag">🎵 Comptines</span>
+      </div>
+    </div>
+
+    <div class="tranche-card reveal reveal-delay-2">
+      <div class="tranche-age">6 — 12 ans</div>
+      <span class="tranche-icon">📖</span>
+      <div class="tranche-nom">Yozer Juniors</div>
+      <p class="tranche-desc">Soutien scolaire complet, culture africaine approfondie et premières notions de gestion de l'argent.</p>
+      <div class="tranche-matieres">
+        <span class="matiere-tag">📚 Grammaire</span>
+        <span class="matiere-tag">🔢 Maths</span>
+        <span class="matiere-tag">🌍 Culture</span>
+        <span class="matiere-tag">💰 Argent</span>
+        <span class="matiere-tag">⏰ Conjugaison</span>
+      </div>
+    </div>
+
+    <div class="tranche-card reveal reveal-delay-3">
+      <div class="tranche-age">12 — 16 ans</div>
+      <span class="tranche-icon">🎯</span>
+      <div class="tranche-nom">Yozer Ados</div>
+      <p class="tranche-desc">Compétences de vie, histoire africaine approfondie, entrepreneuriat et préparation à l'avenir.</p>
+      <div class="tranche-matieres">
+        <span class="matiere-tag">🚀 Entrepreneuriat</span>
+        <span class="matiere-tag">🏺 Histoire</span>
+        <span class="matiere-tag">💡 Compétences</span>
+        <span class="matiere-tag">🌱 Avenir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CULTURE AFRICAINE ── -->
+<section id="culture" style="padding-top:0;">
+  <div class="culture-section reveal">
+    <div class="culture-grid">
+      <div class="culture-left">
+        <h2>Ce que l'école<br>n'enseigne pas :<br><span>la culture africaine 🌍</span></h2>
+        <p>YozerKids est le seul outil éducatif qui intègre la culture africaine, les langues locales et l'histoire des grands royaumes dans l'apprentissage quotidien de votre enfant.</p>
+        <div class="culture-items">
+          <div class="culture-item"><span>🏺</span><span>Histoire des grands royaumes africains — Dahomey, Mali, Ashanti</span></div>
+          <div class="culture-item"><span>🗣️</span><span>Premières notions en fon, yoruba et autres langues locales</span></div>
+          <div class="culture-item"><span>🌿</span><span>Traditions, valeurs et savoirs ancestraux africains</span></div>
+          <div class="culture-item"><span>✊</span><span>Grandes figures africaines — héros et héroïnes méconnus</span></div>
+          <div class="culture-item"><span>💰</span><span>Gestion de l'argent selon les valeurs africaines</span></div>
+        </div>
+      </div>
+
+      <div class="culture-cartes">
+        <div class="culture-carte reveal reveal-delay-1">
+          <span class="culture-carte-icon">🏺</span>
+          <h4>Royaume du Dahomey</h4>
+          <p>L'un des royaumes les plus puissants d'Afrique de l'Ouest — connu pour ses guerrières Agojie</p>
+        </div>
+        <div class="culture-carte reveal reveal-delay-2">
+          <span class="culture-carte-icon">🗣️</span>
+          <h4>Langue Fon</h4>
+          <p>Découvrir les premiers mots en fon — la langue des ancêtres béninois</p>
+        </div>
+        <div class="culture-carte reveal reveal-delay-3">
+          <span class="culture-carte-icon">💰</span>
+          <h4>Tontine africaine</h4>
+          <p>Comment nos ancêtres géraient l'argent ensemble — solidarité et épargne communautaire</p>
+        </div>
+        <div class="culture-carte reveal">
+          <span class="culture-carte-icon">✊</span>
+          <h4>Behanzin</h4>
+          <p>Le roi qui a résisté à la colonisation française — un héros béninois à connaître</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONSEIL DU JOUR ── -->
+<section style="padding-top:0; max-width:800px;">
+  <div style="text-align:center; margin-bottom:30px;">
+    <span class="section-label reveal">Chaque matin</span>
+    <h2 class="section-title reveal" style="text-align:center;">Le <span class="accent">conseil du jour</span></h2>
+  </div>
+
+  <div class="conseil-section reveal">
+    <div class="conseil-badge">☀️ Conseil du jour</div>
+    <div class="conseil-texte" id="conseil-texte">
+      "Chaque jour est une nouvelle chance d'apprendre quelque chose que tu ne savais pas hier."
+    </div>
+    <div class="conseil-tranche" id="conseil-tranche">Pour les Yozer Juniors — 6 à 12 ans</div>
+    <div class="conseil-nav">
+      <button class="conseil-btn active" onclick="showConseil(0, this)">🌱 Petits</button>
+      <button class="conseil-btn" onclick="showConseil(1, this)">📖 Juniors</button>
+      <button class="conseil-btn" onclick="showConseil(2, this)">🎯 Ados</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── TARIFS ── -->
+<section id="tarifs">
+  <div style="text-align:center; margin-bottom:50px;">
+    <span class="section-label reveal">Nos packs</span>
+    <h2 class="section-title reveal" style="text-align:center;">Des tarifs <span class="accent">accessibles</span><br>pour toutes les familles</h2>
+    <p style="color:var(--texte-doux); font-size:15px; font-weight:600;" class="reveal">Paiement via MTN MoMo · Moov Money · ou contactez-nous par email</p>
+  </div>
+
+  <div class="tarifs-grid">
+    <div class="tarif-card reveal reveal-delay-1">
+      <span class="tarif-icon">🌱</span>
+      <div class="tarif-nom">Découverte</div>
+      <div class="tarif-prix">500 <span>FCFA</span></div>
+      <div class="tarif-duree">Accès 30 jours</div>
+      <ul class="tarif-features">
+        <li>30 cartes éducatives</li>
+        <li>20 mini-quiz</li>
+        <li>1 thème au choix</li>
+        <li>Conseil du jour</li>
+      </ul>
+      <a href="https://wa.me/22957345784?text=Bonjour%20YozerKids%20!%20%F0%9F%8C%9F%0AJe%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20pack%20D%C3%A9couverte%20(500%20FCFA%20-%2030%20jours).%0APouvez-vous%20m'aider%20%C3%A0%20m'abonner%20%3F%20Merci%20!" target="_blank" class="tarif-btn" target="_blank">💬 Commander sur WhatsApp</a>
+    </div>
+
+    <div class="tarif-card popular reveal reveal-delay-2">
+      <div class="tarif-popular-badge">⭐ Le plus choisi</div>
+      <span class="tarif-icon">📚</span>
+      <div class="tarif-nom">Apprenant</div>
+      <div class="tarif-prix">1 500 <span>FCFA</span></div>
+      <div class="tarif-duree">Accès 60 jours</div>
+      <ul class="tarif-features">
+        <li>100 cartes éducatives</li>
+        <li>80 mini-quiz</li>
+        <li>3 thèmes au choix</li>
+        <li>Culture africaine incluse</li>
+        <li>Conseil du jour</li>
+      </ul>
+      <a href="https://wa.me/22957345784?text=Bonjour%20YozerKids%20!%20%F0%9F%8C%9F%0AJe%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20pack%20Apprenant%20(1500%20FCFA%20-%2060%20jours).%0APouvez-vous%20m'aider%20%C3%A0%20m'abonner%20%3F%20Merci%20!" target="_blank" class="tarif-btn" target="_blank">💬 Commander sur WhatsApp</a>
+    </div>
+
+    <div class="tarif-card reveal reveal-delay-3">
+      <span class="tarif-icon">👨‍👩‍👧‍👦</span>
+      <div class="tarif-nom">Famille</div>
+      <div class="tarif-prix">3 500 <span>FCFA</span></div>
+      <div class="tarif-duree">Accès 90 jours</div>
+      <ul class="tarif-features">
+        <li>Cartes illimitées</li>
+        <li>Quiz illimités</li>
+        <li>Jusqu'à 3 enfants</li>
+        <li>Tous les thèmes</li>
+        <li>Culture africaine complète</li>
+        <li>Conseil du jour personnalisé</li>
+      </ul>
+      <a href="https://wa.me/22957345784?text=Bonjour%20YozerKids%20!%20%F0%9F%8C%9F%0AJe%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20pack%20Famille%20(3500%20FCFA%20-%2090%20jours).%0APouvez-vous%20m'aider%20%C3%A0%20m'abonner%20%3F%20Merci%20!" target="_blank" class="tarif-btn" target="_blank">💬 Commander sur WhatsApp</a>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:24px;">
+    <p style="font-size:13px; color:var(--texte-doux); font-weight:600;">
+      🌍 Diaspora africaine ? Contactez-nous pour nos tarifs en euros/dollars →
+      <a href="mailto:yozerkids.officiel@gmail.com" style="color:var(--violet); font-weight:800;">yozerkids.officiel@gmail.com</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── TÉMOIGNAGES ── -->
+<section style="padding-top:0;">
+  <div style="text-align:center; margin-bottom:40px;">
+    <span class="section-label reveal">Ce que disent les parents</span>
+    <h2 class="section-title reveal" style="text-align:center;">Des familles <span class="accent">qui nous font confiance</span></h2>
+  </div>
+
+  <div class="temoignages-grid">
+    <div class="temoignage-card reveal reveal-delay-1">
+      <p class="temo-texte">"Ma fille de 8 ans ne voulait pas faire ses devoirs. Depuis YozerKids, elle demande elle-même à faire des cartes. Les quiz la motivent vraiment !"</p>
+      <div class="temo-auteur">
+        <div class="temo-avatar">👩</div>
+        <div>
+          <div class="temo-nom">Adjoua K.</div>
+          <div class="temo-lieu">Maman · Cotonou, Bénin</div>
+          <div class="temo-etoiles">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="temoignage-card reveal reveal-delay-2">
+      <p class="temo-texte">"Nous vivons en France et nos enfants ne connaissaient rien de la culture béninoise. YozerKids a tout changé — ils nous posent des questions sur leurs ancêtres !"</p>
+      <div class="temo-auteur">
+        <div class="temo-avatar">👨</div>
+        <div>
+          <div class="temo-nom">Kodjo A.</div>
+          <div class="temo-lieu">Papa · Lyon, France</div>
+          <div class="temo-etoiles">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="temoignage-card reveal reveal-delay-3">
+      <p class="temo-texte">"Le concept est unique. Mon fils apprend la grammaire ET l'histoire africaine en même temps. C'est exactement ce qui manquait pour nos enfants."</p>
+      <div class="temo-auteur">
+        <div class="temo-avatar">👩</div>
+        <div>
+          <div class="temo-nom">Fatou D.</div>
+          <div class="temo-lieu">Maman · Dakar, Sénégal</div>
+          <div class="temo-etoiles">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section style="padding-top:0;">
+  <div class="cta-section reveal">
+    <h2 class="cta-title">Prêt à offrir à votre enfant<br>le meilleur des deux mondes ? 🌍</h2>
+    <p class="cta-sub">10 cartes gratuites — sans inscription, sans carte bancaire.<br>Testez maintenant et rejoignez notre communauté de parents.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://yozerkids.netlify.app" class="btn-primary" target="_blank">🎁 Tester gratuitement</a>
+      <a href="https://wa.me/22957345784?text=Bonjour%20YozerKids%20!%20%F0%9F%8C%9F%0AJe%20voudrais%20en%20savoir%20plus%20sur%20vos%20packs%20%C3%A9ducatifs.%20Merci%20!" target="_blank" class="btn-secondary" target="_blank">💬 Nous contacter sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <div style="font-size:36px;">🐨</div>
+        <div class="footer-logo-name">Yozer<span>Kids</span></div>
+      </div>
+      <p class="footer-desc">Des cartes éducatives ludiques pour les enfants africains et du monde entier. Apprendre d'où on vient pour savoir où on va.</p>
+      <p style="font-size:12px; opacity:0.4; margin-top:12px;">Une initiative <strong>Airo Group</strong> · Cotonou, Bénin</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="#pourquoi">Pourquoi YozerKids ?</a>
+      <a href="#tranches">Tranches d'âge</a>
+      <a href="#culture">Culture africaine</a>
+      <a href="#tarifs">Tarifs & packs</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:yozerkids.officiel@gmail.com">📩 yozerkids.officiel@gmail.com</a>
+      <a href="https://wa.me/22957345784?text=Bonjour%20YozerKids%20!%20%F0%9F%8C%9F%0AJe%20voudrais%20en%20savoir%20plus%20sur%20vos%20packs%20%C3%A9ducatifs.%20Merci%20!" target="_blank" target="_blank">💬 WhatsApp</a>
+      <a href="https://yozerkids.netlify.app" target="_blank">🌐 Tester les cartes</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 YozerKids · Tous droits réservés</span>
+    <span>Sans publicité · Pour les enfants africains et du monde 🌍</span>
+  </div>
+</footer>
+
+<script>
+// ── Intersection Observer ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold:0.1, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Quiz interactif ──
+function checkAnswer(btn, correct) {
+  const options = btn.parentElement.querySelectorAll('.quiz-option');
+  options.forEach(o => { o.style.pointerEvents = 'none'; });
+  if(correct) {
+    btn.classList.add('correct');
+    btn.textContent = '✓ ' + btn.textContent + ' — Bravo ! 🎉';
+  } else {
+    btn.style.borderColor = '#FF6B6B';
+    btn.style.background = 'rgba(255,107,107,0.1)';
+    btn.style.color = '#FF6B6B';
+    // Montrer la bonne réponse
+    options[1].classList.add('correct');
+  }
+}
+
+// ── Conseils du jour ──
+const conseils = [
+  { texte: '"Chaque matin est une nouvelle aventure. Qu\'est-ce que tu vas découvrir aujourd\'hui ?"', tranche: "Pour les Yozer Petits — 3 à 6 ans" },
+  { texte: '"Chaque jour est une nouvelle chance d\'apprendre quelque chose que tu ne savais pas hier."', tranche: "Pour les Yozer Juniors — 6 à 12 ans" },
+  { texte: '"Connais tes racines pour mieux construire ton avenir. Tu portes en toi la force de tes ancêtres."', tranche: "Pour les Yozer Ados — 12 à 16 ans" },
+];
+
+function showConseil(idx, btn) {
+  document.getElementById('conseil-texte').textContent = conseils[idx].texte;
+  document.getElementById('conseil-tranche').textContent = conseils[idx].tranche;
+  document.querySelectorAll('.conseil-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
